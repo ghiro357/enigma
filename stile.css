@@ -1,0 +1,145 @@
+/* stile.css - ENIGMA website. Colours and fonts are the ones of the game:
+   sheets typed on a wooden desk, a blackboard, a yellow lamp. */
+
+@font-face { font-family: "Special Elite"; src: url("font/SpecialElite-Regular.ttf"); font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("font/IBMPlexMono-Medium.ttf"); font-display: swap; }
+@font-face { font-family: "Atkinson"; src: url("font/AtkinsonHyperlegible-Bold.ttf"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Pangolin"; src: url("font/Pangolin-Regular.ttf"); font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --legno: #34200f;
+  --vena: #2b190b;
+  --carta: #e8deba;
+  --striscia: #f6f0dc;
+  --inchiostro: #281e14;
+  --lavagna: #201e1b;
+  --gesso: #dcdccd;
+  --lampada: #ffd65a;
+  --arancio: #f0801e;
+  --macchina: "Special Elite", "Courier New", monospace;
+  --testo: "Plex Mono", "Courier New", monospace;
+  --comandi: "Atkinson", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  color: var(--inchiostro);
+  /* The boards of the desk */
+  background: var(--legno) repeating-linear-gradient(
+    to bottom, transparent 0 138px, var(--vena) 138px 141px);
+  font: 1rem/1.65 var(--testo);
+}
+
+h1, h2 { font-family: var(--macchina); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3.6rem); }
+h2 { margin: 0 0 .5rem; font-size: 1.5rem; }
+p { margin: 0 0 1rem; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; touch-action: manipulation; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 3px; }
+main:focus { outline: none; }
+
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.salta { position: absolute; left: 1rem; top: -5rem; z-index: 2; padding: .75rem 1rem; background: var(--lampada); font-family: var(--comandi); }
+.salta:focus { top: .5rem; }
+
+/* Top of the page */
+.testata { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 2rem; padding: .75rem clamp(1rem, 4vw, 3rem); color: var(--gesso); background: var(--vena); }
+.testata a { display: inline-block; padding: .65rem 0; text-decoration: none; }
+.testata .nome { font: 1.5rem/1 var(--macchina); }
+.testata ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; font: 700 1.05rem/1.3 var(--comandi); }
+.testata nav a:hover { text-decoration: underline; }
+.testata [aria-current] { color: var(--lampada); text-decoration: underline; }
+.testata :focus-visible, .piede :focus-visible, .sotto :focus-visible { outline-color: var(--lampada); }
+
+/* A typed sheet */
+.foglio { width: min(100% - 2rem, 54rem); margin: 2.5rem auto; padding: clamp(1.5rem, 5vw, 3.5rem); background: var(--carta); box-shadow: 0 3px 0 #cdc197, 0 14px 30px rgb(0 0 0 / .45); }
+.foglio > :last-child, .foglio section > :last-child { margin-bottom: 0; }
+.lungo p, .lungo li { max-width: 68ch; }
+.lungo section + section { margin-top: 2.5rem; }
+.attacco { font-size: 1.15rem; }
+.piccolo { font-size: .9rem; }
+
+/* The strip: the title, encrypted by the engine of the game */
+.striscia { width: fit-content; max-width: 100%; margin: .75rem 0 2rem; padding: .45rem .9rem .35rem; background: var(--striscia); border-inline: 2px dashed #a89a6c; font-size: clamp(1.05rem, 3.4vw, 1.35rem); letter-spacing: .12em; }
+
+/* Home */
+.stanza { display: block; width: 100%; height: min(64vh, 64vw); object-fit: cover; object-position: 50% 72%; }
+.apertura { position: relative; display: flex; align-items: center; gap: 2rem 3.5rem; margin-top: -2.5rem; }
+.apertura > div { flex: 1; }
+.apertura .attacco { margin-bottom: 0; }
+.lampada { display: grid; flex: none; place-items: center; width: 11rem; height: 11rem; border: 9px solid var(--lavagna); border-radius: 50%; background: radial-gradient(#fff0b4, var(--lampada) 65%); font: 2.1rem/1 var(--macchina); text-decoration: none; }
+.lampada:hover { background: #fff0b4; }
+
+.notizie { margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
+.notizie li + li { margin-top: 1.25rem; }
+.notizie time { font-family: var(--macchina); font-size: 1.1rem; }
+.notizie p { margin: .1rem 0 0; }
+
+/* Storia: the years are in the margin of the sheet */
+.anni { font-family: var(--macchina); font-size: 1.1rem; }
+.nota { padding: .5em .3em; font: 700 .75rem/1 var(--comandi); vertical-align: super; }
+.fonti { border-top: 2px solid var(--inchiostro); padding-top: 1.5rem; }
+.fonti ol { padding-left: 2.2rem; }
+.fonti li { padding: .2rem 0; overflow-wrap: anywhere; }
+.fonti li:target { background: var(--lampada); }
+
+/* Come funziona: the blackboard */
+.lavagna { width: min(100% - 2rem, 70rem); margin: 2.5rem auto; padding: clamp(.75rem, 3vw, 2rem); border: 12px solid #6e4c2c; background: var(--lavagna); color: var(--gesso); font: 1.15rem/1.5 "Pangolin", var(--comandi); }
+.lavagna figcaption { max-width: 68ch; margin-top: 1rem; }
+.schema { display: block; width: 100%; height: auto; font-family: "Pangolin", sans-serif; }
+.schema.alto { display: none; }
+.schema polyline { fill: none; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.schema .andata { stroke: var(--lampada); }
+.schema .ritorno { stroke: var(--arancio); }
+.schema .blocco { fill: none; stroke: #848074; stroke-width: 2; }
+.schema .nome { fill: var(--gesso); font-size: 19px; }
+.schema .passa { font-size: 21px; }
+.schema .a { fill: var(--lampada); }
+.schema .r { fill: #ff9c45; }
+.schema circle { stroke: var(--gesso); stroke-width: 2.5; }
+.schema .tasto { fill: var(--lavagna); }
+.schema .lampada { fill: var(--lampada); }
+.schema .su-tasto, .schema .su-lampada { font: 700 21px var(--comandi); }
+.schema .su-tasto { fill: var(--gesso); }
+.schema .su-lampada { fill: var(--inchiostro); }
+
+.passi { padding-left: 2.2rem; font-size: 1.2rem; }
+.tasto { display: inline-block; padding: .8rem 2rem .65rem; background: var(--lampada); border: 3px solid var(--lavagna); font: 1.3rem/1 var(--macchina); text-decoration: none; }
+.tasto:hover { background: #fff0b4; }
+
+/* Gioca */
+#gioco { display: block; width: 100%; height: min(calc(100vw * 825 / 1280), calc(100svh - 8rem)); min-height: 15rem; border: 0; background: #0c0c0e; }
+.sotto { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; padding: 1rem clamp(1rem, 4vw, 3rem); color: var(--gesso); background: var(--legno); }
+.sotto p { margin: 0; }
+.telefono { display: none; }
+kbd { padding: .1em .45em; border: 2px solid var(--gesso); border-radius: 50vh; font: 700 .9em var(--comandi); }
+
+.piede { padding: 1.5rem clamp(1rem, 4vw, 3rem) 2.5rem; background: var(--legno); color: var(--gesso); }
+.piede p { max-width: 47rem; margin: 0 auto 1rem; }
+.piede p:last-child { margin-bottom: 0; }
+
+@media (min-width: 52rem) {
+  .storia .foglio { width: min(100% - 2rem, 66rem); }
+  .tappa { display: grid; grid-template-columns: 9rem 1fr; gap: 2rem; }
+  .anni { padding-top: .35rem; }
+}
+
+@media (max-width: 44rem) {
+  .testata { padding-block: .75rem .25rem; }
+  .testata ul { justify-content: space-between; gap: 0 .9rem; font-size: 1rem; }
+  .testata nav { width: 100%; }
+  .apertura { flex-direction: column; align-items: stretch; margin-top: -2rem; }
+  .lampada { align-self: center; }
+  .anni { margin: 0; }
+  .schema.largo { display: none; }
+  .schema.alto { display: block; }
+  .lavagna { border-width: 8px; }
+  .telefono { display: block; }
+}

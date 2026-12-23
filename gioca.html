@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gioca a ENIGMA nel browser: missioni e quiz</title>
+<meta name="description" content="Gioca subito a ENIGMA, senza installare niente: esplora la stanza del comando, imposta la macchina, decifra i messaggi delle tre missioni e rispondi al quiz.">
+<link rel="canonical" href="https://NOME.github.io/enigma/gioca.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="ENIGMA">
+<meta property="og:title" content="Gioca a ENIGMA nel browser: missioni e quiz">
+<meta property="og:description" content="Gioca subito a ENIGMA, senza installare niente: esplora la stanza del comando, imposta la macchina, decifra i messaggi delle tre missioni e rispondi al quiz.">
+<meta property="og:url" content="https://NOME.github.io/enigma/gioca.html">
+<meta property="og:image" content="https://NOME.github.io/enigma/img/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La stanza del comando con la macchina Enigma sulla scrivania">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#34200f">
+<link rel="icon" href="gioca/favicon.png">
+<link rel="preload" href="font/SpecialElite-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body class="gioco">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <a class="nome" href="index.html" translate="no">ENIGMA</a>
+  <nav aria-label="Pagine del sito">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="storia.html">Storia</a></li>
+      <li><a href="come-funziona.html">Come funziona</a></li>
+      <li><a href="notizie.html">Notizie</a></li>
+      <li><a href="gioca.html" aria-current="page">Gioca</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="contenuto" tabindex="-1">
+<h1 class="nascosto">Gioca a ENIGMA</h1>
+<iframe id="gioco" src="gioca/index.html" title="Il gioco ENIGMA" allow="fullscreen"></iframe>
+<div class="sotto">
+  <p><kbd>F1</kbd> o <kbd>?</kbd> per l’aiuto. Il gioco usa Tab: per uscirne con la tastiera premi <kbd>Maiusc</kbd> + <kbd>Esc</kbd>.</p>
+  <p class="telefono">Il gioco è pensato per il computer: sul telefono è molto piccolo.</p>
+  <p><a id="torna" href="index.html">Torna al sito</a></p>
+  <noscript><p>Per giocare serve JavaScript: attivalo nel browser e ricarica la pagina.</p></noscript>
+</div>
+</main>
+<footer class="piede">
+  <p>L’ufficio tedesco del gioco serve a capire com’era, non ad ammirarlo: lavorava per una dittatura. <a href="storia.html">Leggi la storia</a>.</p>
+  <p class="piccolo">Font con licenza libera: <a href="font/SpecialElite-Apache.txt">Special Elite</a>, <a href="font/IBMPlexMono-OFL.txt">IBM Plex Mono</a>, <a href="font/AtkinsonHyperlegible-OFL.txt">Atkinson Hyperlegible</a>, <a href="font/Pangolin-OFL.txt">Pangolin</a>.</p>
+</footer>
+<script src="gioca.js"></script>
+</body>
+</html>
