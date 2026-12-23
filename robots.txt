@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://NOME.github.io/enigma/sitemap.xml
+Sitemap: https://ghiro357.github.io/enigma/sitemap.xml
