@@ -118,7 +118,7 @@ main:focus { outline: none; }
 #gioco { display: block; width: 100%; height: min(calc(100vw * 825 / 1280), calc(100svh - 8rem)); min-height: 15rem; border: 0; background: #0c0c0e; }
 .sotto { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; padding: 1rem clamp(1rem, 4vw, 3rem); color: var(--gesso); background: var(--legno); }
 .sotto p { margin: 0; }
-.telefono { display: none; }
+.avviso { display: none; margin: 0; padding: .75rem clamp(1rem, 4vw, 3rem); color: var(--inchiostro); background: var(--lampada); }
 kbd { padding: .1em .45em; border: 2px solid var(--gesso); border-radius: 50vh; font: 700 .9em var(--comandi); }
 
 .piede { padding: 1.5rem clamp(1rem, 4vw, 3rem) 2.5rem; background: var(--legno); color: var(--gesso); }
@@ -141,5 +141,10 @@ kbd { padding: .1em .45em; border: 2px solid var(--gesso); border-radius: 50vh; 
   .schema.largo { display: none; }
   .schema.alto { display: block; }
   .lavagna { border-width: 8px; }
-  .telefono { display: block; }
+}
+
+/* Small screens, and devices used with a finger: they rarely have a keyboard */
+@media (max-width: 44rem), (pointer: coarse) {
+  .avviso { display: block; }
+  #gioco { height: min(calc(100vw * 825 / 1280), calc(100svh - 11rem)); }
 }
