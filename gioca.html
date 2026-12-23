@@ -17,9 +17,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La stanza del comando con la macchina Enigma sulla scrivania">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#34200f">
+<meta name="theme-color" content="#4a2914">
 <link rel="icon" href="gioca/favicon.png">
-<link rel="preload" href="font/SpecialElite-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="font/LeagueGothic-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="font/AtkinsonHyperlegible-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="stile.css">
 </head>
 <body class="gioco">
@@ -37,18 +38,34 @@
   </nav>
 </header>
 <main id="contenuto" tabindex="-1">
-<h1 class="nascosto">Gioca a ENIGMA</h1>
-<p class="avviso">Il gioco ha bisogno di una tastiera: aprilo da un computer.</p>
-<iframe id="gioco" src="gioca/index.html" title="Il gioco ENIGMA" allow="fullscreen"></iframe>
-<div class="sotto">
-  <p><kbd>F1</kbd> o <kbd>?</kbd> per l’aiuto. Il gioco usa Tab: per uscirne con la tastiera premi <kbd>Maiusc</kbd> + <kbd>Esc</kbd>.</p>
-  <p><a id="torna" href="index.html">Torna al sito</a></p>
-  <noscript><p>Per giocare serve JavaScript: attivalo nel browser e ricarica la pagina.</p></noscript>
-</div>
+<section class="cartella" aria-labelledby="titolo">
+  <header class="linguetta">
+    <h1 id="titolo">Gioca a ENIGMA</h1>
+    <p>Pratica n. 5 di 5</p>
+  </header>
+  <div class="interno">
+    <p class="avviso">Il gioco ha bisogno di una tastiera: aprilo da un computer.</p>
+    <iframe id="gioco" src="gioca/index.html" title="Il gioco ENIGMA" allow="fullscreen"></iframe>
+    <noscript><p class="avviso sempre">Per giocare serve JavaScript: attivalo nel browser e ricarica la pagina.</p></noscript>
+  </div>
+</section>
+<section class="foglio sotto" aria-labelledby="tasti">
+  <h2 id="tasti">I tasti utili</h2>
+  <dl class="tasti">
+    <div><dt><kbd>F1</kbd> o <kbd>?</kbd></dt><dd>apri o chiudi l’aiuto con tutti i tasti</dd></div>
+    <div><dt><kbd>A</kbd> … <kbd>Z</kbd></dt><dd>scrivi con la macchina</dd></div>
+    <div><dt><kbd>Tab</kbd></dt><dd>passa da una cosa all’altra</dd></div>
+    <div><dt><kbd>Invio</kbd></dt><dd>apri o premi, come un clic</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>chiudi o torna indietro</dd></div>
+    <div><dt><kbd>F11</kbd> o <span class="insieme"><kbd>Cmd</kbd> + <kbd>F</kbd></span></dt><dd>schermo intero sì o no</dd></div>
+    <div><dt><span class="insieme"><kbd>Maiusc</kbd> + <kbd>Esc</kbd></span></dt><dd>esci dal gioco e vai al link qui sotto</dd></div>
+  </dl>
+  <p><a class="bottone" id="torna" href="index.html">Torna al sito</a></p>
+</section>
 </main>
 <footer class="piede">
   <p>L’ufficio tedesco del gioco serve a capire com’era, non ad ammirarlo: lavorava per una dittatura. <a href="storia.html">Leggi la storia</a>.</p>
-  <p class="piccolo">Font con licenza libera: <a href="font/SpecialElite-Apache.txt">Special Elite</a>, <a href="font/IBMPlexMono-OFL.txt">IBM Plex Mono</a>, <a href="font/AtkinsonHyperlegible-OFL.txt">Atkinson Hyperlegible</a>, <a href="font/Pangolin-OFL.txt">Pangolin</a>.</p>
+  <p class="piccolo">Font con licenza libera: <a href="font/LeagueGothic-OFL.txt">League Gothic</a>, <a href="font/AtkinsonHyperlegible-OFL.txt">Atkinson Hyperlegible</a>, <a href="font/SpecialElite-Apache.txt">Special Elite</a>, <a href="font/Pangolin-OFL.txt">Pangolin</a>.</p>
 </footer>
 <script src="gioca.js"></script>
 </body>
